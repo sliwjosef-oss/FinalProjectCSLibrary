@@ -1,0 +1,40 @@
+ID: 001
+Title: To Kill a Mockingbird
+Author: Harper Lee
+Publisher: J.B. Lippincott & Co.
+Quantity: 4
+ID: 002
+Title: 1984
+Author: George Orwell
+Publisher: Secker & Warburg
+Quantity: 7
+ID: 003
+Title: The Great Gatsby
+Author: F. Scott Fitzgerald
+Publisher: Charles Scribner's Sons
+Quantity: 3
+ID: 004
+Title: The Catcher in the Rye
+Author: J.D. Salinger
+Publisher: Little, Brown and Company
+Quantity: 5
+ID: 005
+Title: Pride and Prejudice
+Author: Jane Austen
+Publisher: T. Egerton, Whitehall
+Quantity: 5
+ID: 006
+Title: The Adventures of Huckleberry Finn
+Author: Mark Twain
+Publisher: Charles L. Webster & Company
+Quantity: 2
+ID: 112
+Title: Project Hail Mary
+Author: Andy Weir
+Publisher: J. B. Lippincott & Co.
+Quantity: 11
+ID: 112
+Title: Testing
+Author: Testing
+Publisher: Testing
+Quantity: 12

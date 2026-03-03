@@ -1,0 +1,439 @@
+#pragma once
+#ifndef USER_H
+#define USER_H
+#include<iostream>
+#include<string>
+#include<fstream>
+#include<iomanip>
+#include<vector>
+
+using namespace std;
+
+static string userFinalId; //
+
+//Users class
+class Users {
+private:
+	string firstName;
+	string lastName;
+	string address;
+	string username;
+	string password;
+	string email;
+	string pnumber;
+	string facId;
+
+public:
+	Users();
+	Users(string first, string last, string address, string email, string pnumber, string facId, string username, string password);
+	void userLogin() const;
+	void editUsers() const;
+	~Users();
+};
+#endif
+
+//checks didgits of a phone number
+bool is_digits3(const string& str)
+{
+	return str.find_first_not_of("0123456789-") == string::npos;
+}
+
+bool is_digits4(const string& str)
+{
+	return str.find_first_not_of("0123456789") == string::npos;
+}
+
+//replaces a line with another line
+void replaceLineInFile(const string& filePath, const string& oldLine, const string& newLine) {
+	ifstream fileIn(filePath);
+	if (!fileIn.is_open()) {
+		cerr << "Error opening file." << endl; //error output
+		return;
+	}
+	vector<string> lines; //string vector for document lines
+	string line; //variable for individual lines
+	while (getline(fileIn, line)) {
+		if (line == oldLine) {
+			lines.push_back(newLine);
+		}
+		else {
+			lines.push_back(line);
+		}
+	}
+	fileIn.close();
+	ofstream fileOut(filePath); //output file
+	if (!fileOut.is_open()) {
+		cerr << "Error opening file." << endl;
+		return;
+	}
+
+	for (const auto& l : lines) {
+		fileOut << l << endl;
+	}
+	fileOut.close();
+}
+
+//verifies ID
+int verifyId(string n) {
+	ifstream inputFile("users.txt"); // Open the file for reading
+	if (inputFile.is_open()) { // Check if the file is successfully opened
+		// Read and display each line from the file
+		string line;
+
+		while (getline(inputFile, line)) {
+
+			if (line == n) {
+				cout << "Here is the users info: " << endl;
+				userFinalId = line;
+				inputFile.close();
+				return 0;
+			}
+		}
+		inputFile.close();
+		return 1;
+	}
+}
+//change user's first name
+void changeFirst() {
+	string first;
+	string firstfull;
+	cout << "Please enter a new first name:" << endl;
+	cin >> first;
+	firstfull = "First Name: " + first;
+	string firstrep;
+
+	//saving the old line as a string
+	ifstream inputFile("users.txt"); // Open the file for reading
+	if (inputFile.is_open()) { // Check if the file is successfully opened
+		// Read and display each line from the file
+		string line;
+		int i = 0;
+		while (getline(inputFile, line)) {
+
+			if (line == userFinalId) {
+				i++;
+				continue;
+			}
+			if (i == 1) {
+				firstrep = line;
+				break;
+			}
+		}
+		inputFile.close();
+	}
+	cout << firstrep << " is being replaced with " << firstfull << endl;
+	cout << "Rewriting file..." << endl;
+	//Rewriting the file
+	replaceLineInFile("users.txt", firstrep, firstfull);
+	cout << "First name overwritten!" << endl;
+}
+//change user's last name
+void changeLast() {
+	string first;
+	string firstfull;
+	cout << "Please enter a new last name:" << endl;
+	cin >> first;
+	firstfull = "Last Name: " + first;
+	string firstrep;
+
+	//saving the old line as a string
+	ifstream inputFile("users.txt"); // Open the file for reading
+	if (inputFile.is_open()) { // Check if the file is successfully opened
+		// Read and display each line from the file
+		string line;
+		int i = 0;
+		while (getline(inputFile, line)) {
+
+			if (line == userFinalId) {
+				i++;
+				continue;
+			}
+			if (i == 1) {
+				i++;
+				continue;
+			}
+			if (i == 2) {
+				firstrep = line;
+				break;
+			}
+		}
+		inputFile.close();
+	}
+	cout << firstrep << " is being replaced with " << firstfull << endl;
+	cout << "Rewriting file..." << endl;
+	//Rewriting the file
+	replaceLineInFile("users.txt", firstrep, firstfull);
+
+	cout << "Last name overwritten!" << endl;
+}
+//change user's address
+void changeAdd() {
+	string first;
+	string firstfull;
+	cout << "Please enter a new Address:" << endl;
+	cin.ignore();
+	getline(cin, first);
+	firstfull = "Address: " + first;
+	string firstrep;
+
+	//saving the old line as a string
+	ifstream inputFile("users.txt"); // Open the file for reading
+	if (inputFile.is_open()) { // Check if the file is successfully opened
+		// Read and display each line from the file
+		string line;
+		int i = 0; //index for file lines
+		while (getline(inputFile, line)) {
+
+			if (line == userFinalId) {
+				i++;
+				continue;
+			}
+			if (i == 1) {
+				i++;
+				continue;
+			}
+			if (i == 2) {
+				i++;
+				continue;
+			}
+			if (i == 3) {
+				firstrep = line;
+				break;
+			}
+		}
+		inputFile.close();
+	}
+	cout << firstrep << " is being replaced with " << firstfull << endl;
+	cout << "Rewriting file..." << endl;
+	//Rewriting the file
+	replaceLineInFile("users.txt", firstrep, firstfull);
+	cout << "Address overwritten!" << endl;
+}
+//change user's email address
+void changemail() {
+	string first;
+	string firstfull;
+	int k = 0;
+	while (k == 0) { // checks if email contains important values
+		cout << "Please enter a valid email address" << endl;
+		cin >> first;
+
+		if (first.find('@') != string::npos && first.find('.') != string::npos) {
+			k = 1;
+		}
+		else {
+			cout << "Invalid email" << endl;
+		}
+	}
+	firstfull = "Email: " + first;
+	string firstrep;
+
+	//saving the old line as a string
+	ifstream inputFile("users.txt"); // Open the file for reading
+	if (inputFile.is_open()) { // Check if the file is successfully opened
+		// Read and display each line from the file
+		string line;
+		int i = 0;
+		while (getline(inputFile, line)) {
+			if (line == userFinalId) {
+				i++;
+				continue;
+			}
+			if (i == 1) {
+				i++;
+				continue;
+			}
+			if (i == 2) {
+				i++;
+				continue;
+			}
+			if (i == 3) {
+				i++;
+				continue;
+			}
+			if (i == 4) {
+				firstrep = line;
+				break;
+			}
+		}
+		inputFile.close();
+	}
+	cout << firstrep << " is being replaced with " << firstfull << endl;
+	cout << "Rewriting file..." << endl;
+	//Rewriting the file
+	replaceLineInFile("users.txt", firstrep, firstfull);
+	cout << "Email overwritten!" << endl;
+}
+//change user's phone number
+void changePhone() {
+	string first;
+	string firstfull;
+	int k2 = 1;
+	while (k2 == 1) {
+		cout << "Please enter a new phone number (XXX-XXX-XXXX)" << endl;
+		cin >> first;
+		bool r = is_digits3(first);
+
+		if (r == 1) {
+			k2 = 0;
+		}
+		else {
+			cout << "Phone number must contain only numbers and dashes" << endl;
+		}
+	}
+	firstfull = "Phone Number: " + first;
+	string firstrep;
+
+	//saving the old line as a string
+	ifstream inputFile("users.txt"); // Open the file for reading
+	if (inputFile.is_open()) { // Check if the file is successfully opened
+		// Read and display each line from the file
+		string line;
+		int i = 0;
+		while (getline(inputFile, line)) {
+			if (line == userFinalId) {
+				i++;
+				continue;
+			}
+			if (i >= 1 && i < 5) {
+				i++;
+				continue;
+			}
+			if (i == 5) {
+				firstrep = line;
+				break;
+			}
+		}
+		inputFile.close();
+	}
+	cout << firstrep << " is being replaced with " << firstfull << endl;
+	cout << "Rewriting file..." << endl;
+	//Rewriting the file
+	replaceLineInFile("users.txt", firstrep, firstfull);
+	cout << "Phone Number overwritten!" << endl;
+}
+//change faculty ID
+void changefacId() {
+	string first;
+	string firstfull;
+	int k2 = 1;
+	while (k2 == 1) {
+		cout << "Please enter a new faculty ID" << endl;
+		cin >> first;
+		bool r = is_digits4(first);
+
+		if (r == 1) {
+			k2 = 0;
+		}
+		else {
+			cout << "Symbols and letters not allowed" << endl;
+		}
+	}
+	firstfull = "Faculty ID: " + first;
+	string firstrep;
+
+	//saving the old line as a string
+	ifstream inputFile("users.txt"); // Open the file for reading
+	if (inputFile.is_open()) { // Check if the file is successfully opened
+		// Read and display each line from the file
+		string line;
+		int i = 0;
+		while (getline(inputFile, line)) {
+
+			if (line == userFinalId) {
+				i++;
+				continue;
+			}
+			if (i >= 1 && i < 6) {
+				i++;
+				continue;
+			}
+			if (i == 6) {
+				firstrep = line;
+				break;
+			}
+		}
+		inputFile.close();
+	}
+	cout << firstrep << " is being replaced with " << firstfull << endl;
+	cout << "Rewriting file..." << endl;
+	//Rewriting the file
+	replaceLineInFile("users.txt", firstrep, firstfull);
+	cout << "Phone Number overwritten!" << endl;
+}
+//change username
+void changeUser() {
+	string first;
+	string firstfull;
+	cout << "Please enter a new username" << endl;
+	cin >> first;
+	firstfull = "Username: " + first;
+	string firstrep;
+
+	//saving the old line as a string
+	ifstream inputFile("users.txt"); // Open the file for reading
+	if (inputFile.is_open()) { // Check if the file is successfully opened
+		// Read and display each line from the file
+		string line;
+		int i = 0;
+		while (getline(inputFile, line)) {
+			if (line == userFinalId || 1 <= i < 6) {
+				i++;
+				continue;
+			}
+			if (i < 7 && i >= 1) {
+				i++;
+				continue;
+			}
+			if (i == 7) {
+				firstrep = line;
+				break;
+			}
+		}
+		inputFile.close();
+	}
+	cout << firstrep << " is being replaced with " << firstfull << endl;
+	cout << "Rewriting file..." << endl;
+	//Rewriting the file
+	replaceLineInFile("users.txt", firstrep, firstfull);
+	cout << "Username overwritten!" << endl;
+}
+//change user password
+void changePass() {
+	string first;
+	string firstfull;
+	cout << "Please enter a new password:" << endl;
+	cin >> first;
+	firstfull = "Password: " + first;
+	string firstrep;
+
+	//saving the old line as a string
+	ifstream inputFile("users.txt"); // Open the file for reading
+	if (inputFile.is_open()) { // Check if the file is successfully opened
+		// Read and display each line from the file
+		string line;
+		int i = 0;
+		while (getline(inputFile, line)) {
+
+			if (line == userFinalId) {
+				i++;
+				continue;
+			}
+			if (i >= 1 && i < 8) {
+				i++;
+				continue;
+			}
+			if (i == 8) {
+				firstrep = line;
+				break;
+			}
+		}
+		inputFile.close();
+	}
+	cout << firstrep << " is being replaced with " << firstfull << endl;
+	cout << "Rewriting file..." << endl;
+	//Rewriting the file
+	replaceLineInFile("users.txt", firstrep, firstfull);
+	cout << "Password overwritten!" << endl;
+}
+

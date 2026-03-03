@@ -1,0 +1,21 @@
+User ID: 10000
+Book ID: 005
+Title: Power and Prejudice
+Author: Jane Austen
+Date Checked Out: 2025-05-05 01:20:42
+Date Checked In: 2025-05-05 20:37:20
+
+User ID: 10000
+Book ID: 006
+Title: The Adventures of Huckleberry Finn
+Author: Mark Twain
+Date Checked Out: 2025-05-05 20:40:13
+Date Checked In: 2025-05-05 20:41:37
+
+User ID: 10000
+Book ID: 006
+Title: The Adventures of Huckleberry Finn
+Author: Mark Twain
+Date Checked Out: 2025-05-06 01:05:57
+Date Checked In: 2025-05-06 01:29:39
+

@@ -1,0 +1,40 @@
+ID: 10000
+First Name: Bob
+Last Name: Jones
+Address: 3242WilsonWay
+Email: Bobjones@gmail.om
+Phone Number: 920-555-5454
+Faculty ID: 12345
+Username: epicBob
+Password: 2342a
+
+ID: 10001
+First Name: Abraham
+Last Name: Lincler
+Address: 3102 Wally House
+Email: sliwjosef@gmail.com
+Phone Number: 123-453-3333
+Faculty ID: 69420
+Username: Abselot
+Password: a121121
+
+ID: 10002
+First Name: David
+Last Name: Jones
+Address: bob@bob.net
+Email: davidlil@lol.net
+Phone Number: 234-342-2342
+Faculty ID: 34532
+Username: Apple
+Password: Apple
+
+ID: 10012
+First Name: billy
+Last Name: joel
+Address: 901 W Hollywood Drive
+Email: bjoel@gmail.com
+Phone Number: 920-450-5094
+Faculty ID: 12367
+Username: bjoel123
+Password: joelb321
+
